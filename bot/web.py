@@ -8,6 +8,7 @@ import json
 import mimetypes
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote, urlparse
 
 from .client import BinanceCredentials, BinanceFuturesClient, TESTNET_BASE_URL
 from .exceptions import BinanceAPIError, ConfigurationError, ValidationError
@@ -23,12 +24,13 @@ class TradingBotWebHandler(BaseHTTPRequestHandler):
     logger = setup_logging()
 
     def do_GET(self) -> None:
-        if self.path in {"/", "/index.html"}:
+        request_path = urlparse(self.path).path
+        if request_path in {"/", "/index.html"}:
             self._serve_file(WEB_ROOT / "index.html")
             return
 
-        if self.path.startswith("/web/"):
-            requested = (PROJECT_ROOT / self.path.lstrip("/")).resolve()
+        if request_path.startswith("/web/"):
+            requested = (PROJECT_ROOT / unquote(request_path).lstrip("/")).resolve()
             if WEB_ROOT in requested.parents and requested.exists():
                 self._serve_file(requested)
                 return
@@ -36,7 +38,8 @@ class TradingBotWebHandler(BaseHTTPRequestHandler):
         self._send_json({"ok": False, "error": "Not found"}, status=404)
 
     def do_POST(self) -> None:
-        if self.path != "/api/orders":
+        request_path = urlparse(self.path).path
+        if request_path != "/api/orders":
             self._send_json({"ok": False, "error": "Not found"}, status=404)
             return
 
@@ -128,4 +131,3 @@ def _serializable(payload: dict[str, Any]) -> dict[str, str]:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

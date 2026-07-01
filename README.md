@@ -80,6 +80,11 @@ BINANCE_API_SECRET=your_testnet_api_secret
 ```
 
 If Binance returns `401 Invalid API-key, IP, or permissions for action`, regenerate keys from the Futures Testnet site, enable Futures/API trading permissions, and remove IP restrictions unless your current public IP is whitelisted.
+## Important Points
+
+Dry run does not send the order to Binance. It only validates your inputs and returns a fake safe response.
+
+Then Binance will return real values. For market orders, price may still be 0 because market orders execute at market price, but executedQty and avgPrice can update if Binance fills it.
 
 ## Run Examples
 

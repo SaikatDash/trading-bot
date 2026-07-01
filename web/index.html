@@ -7,79 +7,79 @@
     <link rel="stylesheet" href="/web/styles.css">
   </head>
   <body>
-    <main class="app-shell">
-      <section class="workspace" aria-label="Trading workspace">
-        <header class="topbar">
+    <main class="page">
+      <section class="panel">
+        <header class="header">
           <div>
-            <p class="eyebrow">USDT-M Futures Testnet</p>
-            <h1>Trading Bot</h1>
+            <p class="label">Binance Futures Testnet</p>
+            <h1>Order Terminal</h1>
           </div>
-          <div class="status-pill" id="modeLabel">Dry run</div>
+          <p class="js-status" id="jsStatus">JavaScript not loaded</p>
         </header>
 
-        <form class="ticket" id="orderForm">
-          <div class="field-row">
-            <label>
+        <form id="orderForm" class="order-form" novalidate>
+          <div class="grid two">
+            <label class="field">
               <span>Symbol</span>
-              <input name="symbol" value="BTCUSDT" autocomplete="off" required>
+              <input id="symbol" name="symbol" value="BTCUSDT" autocomplete="off">
             </label>
-            <label>
+            <label class="field">
               <span>Quantity</span>
-              <input name="quantity" value="0.001" inputmode="decimal" required>
+              <input id="quantity" name="quantity" value="0.001" inputmode="decimal">
             </label>
           </div>
 
-          <div class="control-group">
-            <span class="control-label">Side</span>
-            <div class="segmented">
+          <div class="group">
+            <span class="group-title">Side</span>
+            <div class="choice-grid two">
               <label><input type="radio" name="side" value="BUY" checked><span>Buy</span></label>
               <label><input type="radio" name="side" value="SELL"><span>Sell</span></label>
             </div>
           </div>
 
-          <div class="control-group">
-            <span class="control-label">Type</span>
-            <div class="segmented three">
+          <div class="group">
+            <span class="group-title">Order Type</span>
+            <div class="choice-grid three">
               <label><input type="radio" name="type" value="MARKET" checked><span>Market</span></label>
               <label><input type="radio" name="type" value="LIMIT"><span>Limit</span></label>
-              <label><input type="radio" name="type" value="STOP"><span>Stop</span></label>
+              <label><input type="radio" name="type" value="STOP"><span>Stop Limit</span></label>
             </div>
           </div>
 
-          <div class="field-row">
-            <label id="priceField">
-              <span>Price</span>
-              <input name="price" inputmode="decimal" placeholder="Required for limit/stop">
+          <div class="grid two" id="priceRow">
+            <label class="field" id="priceBox">
+              <span>Limit Price</span>
+              <input id="price" name="price" inputmode="decimal" placeholder="Required for Limit/Stop">
             </label>
-            <label id="stopPriceField">
-              <span>Stop price</span>
-              <input name="stopPrice" inputmode="decimal" placeholder="Required for stop">
+            <label class="field" id="stopPriceBox">
+              <span>Stop Price</span>
+              <input id="stopPrice" name="stopPrice" inputmode="decimal" placeholder="Required for Stop">
             </label>
           </div>
 
-          <div class="footer-row">
-            <label class="switch">
-              <input type="checkbox" name="dryRun" checked>
-              <span></span>
-              Dry run
+          <div class="actions">
+            <label class="toggle">
+              <input id="dryRun" name="dryRun" type="checkbox" checked>
+              <span class="track"></span>
+              <strong>Dry run</strong>
             </label>
-            <button type="submit" id="submitButton">Place Order</button>
+            <button id="submitButton" type="submit">Place Order</button>
           </div>
         </form>
+      </section>
 
-        <section class="results" aria-live="polite">
-          <div>
-            <h2>Request</h2>
-            <pre id="requestOutput">Waiting for an order...</pre>
-          </div>
-          <div>
-            <h2>Response</h2>
-            <pre id="responseOutput">No response yet.</pre>
-          </div>
-        </section>
+      <section class="output-grid">
+        <article class="output-card">
+          <h2>Request</h2>
+          <pre id="requestOutput">Click Place Order to send a request.</pre>
+        </article>
+        <article class="output-card">
+          <h2>Response</h2>
+          <pre id="responseOutput">Waiting for response.</pre>
+        </article>
       </section>
     </main>
+
     <script src="/web/app.js"></script>
   </body>
 </html>
-
