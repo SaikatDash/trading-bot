@@ -1,0 +1,5 @@
+2026-07-01 10:31:00,000 | INFO | Order request summary {"symbol": "BTCUSDT", "side": "SELL", "type": "LIMIT", "quantity": "0.001", "price": "120000", "timeInForce": "GTC"}
+2026-07-01 10:31:00,130 | INFO | API request POST /fapi/v1/order {"symbol": "BTCUSDT", "side": "SELL", "type": "LIMIT", "quantity": "0.001", "price": "120000", "timeInForce": "GTC", "recvWindow": "5000", "timestamp": "1782891060000", "signature": "***"}
+2026-07-01 10:31:00,450 | INFO | API response status=200 body={"orderId": 123456790, "symbol": "BTCUSDT", "status": "NEW", "clientOrderId": "sample", "price": "120000", "avgPrice": "0.00000", "origQty": "0.001", "executedQty": "0", "type": "LIMIT", "side": "SELL"}
+2026-07-01 10:31:00,452 | INFO | Order completed {"orderId": "123456790", "symbol": "BTCUSDT", "side": "SELL", "type": "LIMIT", "status": "NEW", "executedQty": "0", "avgPrice": "0.00000", "price": "120000"}
+
